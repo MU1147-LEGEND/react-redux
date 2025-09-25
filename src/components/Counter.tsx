@@ -1,17 +1,12 @@
-import { useState } from "react";
 import Count from "./Count";
 
-const Counter = () => {
-    const [count, setCount] = useState(0);
+type CounterProps = {
+    increment: () => void;
+    decrement: () => void;
+    count: number;
+};
 
-    const increaseCount = () => {
-        setCount(count + 1);
-    };
-
-    const decreaseCount = () => {
-        setCount(count - 1);
-    };
-
+const Counter = ({ count, increment, decrement }: CounterProps) => {
     return (
         <div className="counter">
             <Count count={count} />
@@ -21,10 +16,10 @@ const Counter = () => {
                     gap: "15px",
                 }}
             >
-                <button className="btn" onClick={decreaseCount}>
+                <button className="btn" onClick={decrement}>
                     Decrease
                 </button>
-                <button className="btn" onClick={increaseCount}>
+                <button className="btn" onClick={increment}>
                     Increase
                 </button>
             </div>
