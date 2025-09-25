@@ -1,48 +1,25 @@
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import type { AppDispatch, RootState } from "./app/store";
 import Counter from "./components/Counter";
+import {
+    decrement,
+    increment,
+} from "./components/features/counters/countersSlice";
 import Stats from "./components/Stats";
 
-const initialCounters = [
-    {
-        id: 1,
-        value: 0,
-    },
-    {
-        id: 2,
-        value: 0,
-    },
-];
-
 const App = () => {
-    const [counters, setCounters] = useState(initialCounters);
+    const counters = useSelector((state: RootState) => state.counters);
+    const dispatch: AppDispatch = useDispatch();
 
     const handleIncreament = (counterId: number) => {
-        const modCounters = counters.map((initCounter) => {
-            if (initCounter.id === counterId) {
-                return {
-                    ...initCounter,
-                    value: initCounter.value++,
-                };
-            }
-            return initCounter;
-        });
-        setCounters(modCounters);
+        dispatch(increment(counterId));
     };
 
     const handleDecreament = (counterId: number) => {
-        const modCounters = counters.map((initCounter) => {
-            if (initCounter.id === counterId) {
-                return {
-                    ...initCounter,
-                    value: initCounter.value--,
-                };
-            }
-            return initCounter;
-        });
-        setCounters(modCounters);
+        dispatch(decrement(counterId));
     };
 
-    const totalCountValue = counters.reduce((prev, curr) => {
+    const totalCountValue = counters.reduce((prev: number, curr) => {
         return prev + curr.value;
     }, 0);
 
